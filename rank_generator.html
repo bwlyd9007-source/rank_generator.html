@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>نسخة الميداني الجديد</title>
+  <style>
+    body { margin:0; font-family:Arial,sans-serif; background:#fff; color:#000; display:flex; justify-content:center; align-items:center; height:100vh; }
+    .container { width:300px; }
+    input { width:100%; padding:10px; margin:8px 0; font-size:16px; box-sizing:border-box; }
+    button { width:100%; padding:10px; margin-top:12px; font-size:16px; cursor:pointer; background:#0f62fe; color:#fff; border:none; border-radius:6px; }
+    #copyBtn { display:none; margin-top:8px; background:#0f62fe; color:#fff; border:none; width:100%; padding:10px; border-radius:6px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <input id="name" type="text" placeholder="اسمك" />
+    <input id="directive" type="text" placeholder="توجيهك" />
+    <input id="code" type="text" placeholder="كودك" />
+    <button id="showBtn">عرض النسخة</button>
+    <button id="copyBtn">نسخ توجيهك الميداني الجديد</button>
+  </div>
+
+  <script>
+    const nameInput = document.getElementById('name');
+    const directiveInput = document.getElementById('directive');
+    const codeInput = document.getElementById('code');
+    const showBtn = document.getElementById('showBtn');
+    const copyBtn = document.getElementById('copyBtn');
+
+    showBtn.addEventListener('click', () => {
+      const name = nameInput.value.trim() || '<الاسم>';
+      const directive = directiveInput.value.trim() || '<التوجيه>';
+      const code = codeInput.value.trim() || '<الكود>';
+
+      // نص النسخة الجديدة
+      const text = `${name}\n${directive}\n${code}`;
+      copyBtn.dataset.text = text;
+      copyBtn.style.display = 'block';
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(copyBtn.dataset.text);
+        alert('✔ تم نسخ توجيهك الميداني الجديد!');
+      } catch (e) {
+        alert('فشل النسخ — انسخ يدوياً.');
+      }
+    });
+  </script>
+</body>
+</html>
